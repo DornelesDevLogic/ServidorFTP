@@ -70,7 +70,8 @@ const Drawer = (props: Props) => {
         width: navWidth,
         '& .MuiDrawer-paper': {
           borderRight: 0,
-          backgroundColor: theme.palette.background.default
+          backgroundColor: theme.palette.mode === 'light' ? '#EFF4FA' : '#0B1623',
+          boxShadow: theme.palette.mode === 'light' ? '0 6px 26px rgba(20, 44, 73, 0.08)' : 'none'
         }
       }}
     >

@@ -39,14 +39,18 @@ const MenuNavLink = styled(ListItemButton)<
   ListItemButtonProps & { component?: ElementType; target?: '_blank' | undefined }
 >(({ theme }) => ({
   width: '100%',
-  borderTopRightRadius: 100,
-  borderBottomRightRadius: 100,
+  borderRadius: 12,
   color: theme.palette.text.primary,
-  padding: theme.spacing(2.25, 3.5),
-  transition: 'opacity .25s ease-in-out',
+  border: `1px solid transparent`,
+  padding: theme.spacing(2.1, 3.25),
+  transition: 'all .25s ease-in-out',
+  '&:hover': {
+    backgroundColor: theme.palette.action.hover,
+    borderColor: theme.palette.divider
+  },
   '&.active, &.active:hover': {
-    boxShadow: theme.shadows[3],
-    backgroundImage: `linear-gradient(98deg, ${theme.palette.customColors.primaryGradient}, ${theme.palette.primary.main} 94%)`
+    boxShadow: theme.shadows[4],
+    backgroundImage: `linear-gradient(118deg, ${theme.palette.customColors.primaryGradient}, ${theme.palette.primary.main} 88%)`
   },
   '&.active .MuiTypography-root, &.active .MuiSvgIcon-root': {
     color: `${theme.palette.common.white} !important`
@@ -81,7 +85,7 @@ const VerticalNavLink = ({ item, navVisible, toggleNavVisibility }: Props) => {
       disablePadding
       className='nav-link'
       disabled={item.disabled || false}
-      sx={{ mt: 1.5, px: '0 !important' }}
+      sx={{ mt: 1.25, px: '0 !important' }}
     >
       <Link passHref href={item.path === undefined ? '/' : `${item.path}`}>
         <MenuNavLink

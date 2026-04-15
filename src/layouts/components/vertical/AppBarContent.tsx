@@ -46,7 +46,14 @@ const AppBarContent = (props: Props) => {
         ) : null}
         <TextField
           size='small'
-          sx={{ '& .MuiOutlinedInput-root': { borderRadius: 4 } }}
+          placeholder='Buscar arquivos, páginas...'
+          sx={{
+            minWidth: { xs: 160, sm: 240 },
+            '& .MuiOutlinedInput-root': {
+              borderRadius: 3,
+              backgroundColor: 'background.paper'
+            }
+          }}
           InputProps={{
             startAdornment: (
               <InputAdornment position='start'>
@@ -64,9 +71,7 @@ const AppBarContent = (props: Props) => {
             rel='noreferrer'
             sx={{ mr: 4, display: 'flex' }}
             href='https://github.com/themeselection/materio-mui-react-nextjs-admin-template-free'
-          >
-
-          </Box>
+          ></Box>
         )}
         <ModeToggler settings={settings} saveSettings={saveSettings} />
         <NotificationDropdown />
