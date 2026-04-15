@@ -1,0 +1,88 @@
+html,
+body {
+  min-height: 100%;
+}
+
+#__next {
+  height: 100%;
+}
+
+code {
+  font-family: 'Inter', sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
+    'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue';
+  padding: 0.1rem 0.4rem;
+  font-size: 90%;
+  color: #d400ff;
+  border-radius: 0.1335rem;
+}
+code:not([class*='language-']):before,
+code:not([class*='language-']):after {
+  content: '`';
+}
+code[class*='language-'] {
+  padding: 0;
+}
+
+
+a {
+  color: inherit; /* Use a cor padrão do texto (não azul) */
+  text-decoration: none; /* Remova o sublinhado */
+  position: relative; /* Adicione posição relativa para criar sublinhado */
+  transition: color 0.3s ease, font-size 0.3s ease; /* Adicione uma transição suave para a cor e o tamanho da fonte */
+}
+
+/* Estilo para links quando hover */
+a:hover {
+  color: #797979; /* Cor azul quando o link estiver com o cursor em cima */
+  font-size: 110%; /* Aumenta o tamanho da fonte em 10% no hover */
+  /* Adicione um sublinhado suave no hover */
+  &:before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    transform: scaleX(0); /* Começa sem sublinhado visível */
+    transform-origin: bottom left;
+    transition: transform 0.3s ease;
+  }
+}
+
+/* Remova o sublinhado no hover quando não tiver cor */
+a:hover:not(:hover:after) {
+  text-decoration: none;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+input, button, .react-datepicker-wrapper {
+  margin-bottom: 1px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+button {
+  background-color: #007bff;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+.clientItem {
+  display: flex; /* Ativa o modelo flexbox */
+  align-items: center;
+  margin-right: 250px; /* Alinha os itens verticalmente */
+}
+
+.clientItem span {
+  flex-grow: 1; /* Faz o texto expandir para preencher o espaço disponível */
+}
